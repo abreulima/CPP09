@@ -2,11 +2,14 @@
 #define RLN_HPP
 
 #include <string>
-#include <stack>
 
 class RPN
 {
 private:
+    RPN();
+    RPN(const RPN& other);
+    RPN& operator=(const RPN& other);
+    ~RPN();
 
 public:
     static float evaluate(const std::string& expression);

@@ -1,0 +1,12 @@
+[
+  {
+    "label": "debug-build",
+    "command": "C:\\msys64\\usr\\bin\\bash.exe",
+    "args": [
+      "-lc",
+      "cd /c/Users/Polishader/Documents/42/CPP09/ex00 && make re"
+    ],
+    "env": {},
+    "use_new_terminal": false
+  }
+]

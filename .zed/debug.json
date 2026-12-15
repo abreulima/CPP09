@@ -1,0 +1,15 @@
+[
+  {
+    "label": "Debug BitcoinExchange",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/btc",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "args": ["input.txt"],
+    "build": {
+      "command": "make",
+      "args": ["re"],
+      "cwd": "$ZED_WORKTREE_ROOT"
+    }
+  }
+]

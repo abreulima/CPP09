@@ -1,12 +1,15 @@
 #include <iostream>
+#include "BitcoinExchange.hpp"
 
-int main(int argc, char** argv)
+int main(int argc, char* argv[])
 {
-    if (argc != 3)
+    if (argc != 2)
     {
-        std::cout << "Usage: " << std::endl;
+        std::cout << "Usage: file.txt" << std::endl;
         return 1;
     }
+
+    BitcoinExchange btc(argv[1]);
 
     return 0;
 }

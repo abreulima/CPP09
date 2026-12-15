@@ -1,17 +1,32 @@
 #include "RPN.hpp"
 
 #include <bits/stdc++.h>
-#include <cstdlib>
-#include <exception>
 #include <stdexcept>
+
+RPN::RPN()
+{
+}
+
+RPN::RPN(const RPN& other)
+{
+    (void)other;
+}
+
+RPN& RPN::operator=(const RPN& other)
+{
+    (void)other;
+    return *this;
+}
+
+RPN::~RPN()
+{
+}
 
 float RPN::evaluate(const std::string& expression)
 {
-
-    float total = 0;
     std::stack<float> elements;
 
-    for (int i = 0; i < expression.size(); ++i)
+    for (std::size_t i = 0; i < expression.size(); ++i)
     {
         char el = expression[i];
 
