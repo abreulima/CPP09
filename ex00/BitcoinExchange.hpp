@@ -33,9 +33,7 @@ class BitcoinExchange
         float getRateFromDate(std::string date);
         float multiplyValue(float price, float amount);
 
-
         std::map<std::string, float> exchangeRates;
-
 };
 
 #endif
