@@ -1,13 +1,23 @@
 #ifndef PMERGEME_HPP
 #define PMERGEME_HPP
 
-// No need to deal with Orthodox Canonical Form
 #include <vector>
 
-namespace mysorts
+
+
+namespace ivan
 {
-    void mergesort(std::vector<int>& arr, int a, int b);
-    void mergesort(std::vector<int>& arr);
-};
+    class mysorts
+    {
+    public:
+        mysorts(const mysorts& other);
+        mysorts& operator=(const mysorts& other);
+        ~mysorts();
+        mysorts();
+        void mergesort(std::vector<int>& arr, int a, int b);
+    private:
+        void print(std::vector<int>& arr, int start, int size);
+    };
+}
 
 #endif

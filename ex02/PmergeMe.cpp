@@ -3,23 +3,74 @@
 #include <vector>
 #include <cmath>
 #include <iostream>
+#include <stdexcept>
 
-void mysorts::mergesort(std::vector<int>& arr, int a, int b)
+#define DEBUG 1
+
+//
+
+ivan::mysorts::mysorts() {}
+
+ivan::mysorts::mysorts(const mysorts& other)
 {
-    int low = std::floor(arr.size() / 2.0); // 0 to 2 -> 3 elements
-    int high = std::ceil(arr.size() / 2.0); // 3 to 4 -> 2 elements
+    (void)other;
+}
 
+ivan::mysorts& ivan::mysorts::operator=(const mysorts& other)
+{
+    if (this != &other) {
+    }
+    return *this;
+}
 
-    if (low == high)
+ivan::mysorts::~mysorts() {}
+
+void ivan::mysorts::mergesort(std::vector<int>& arr, int a, int b)
+{
+
+    if (arr.empty())
         return ;
 
-    // array low 0, high, 2
-    // array low 3, high  4
-    std::cout << "LOW: " << low << " HIGH " << high << std::endl;
+    if (a >= b)
+        return ;
 
-    mergesort(arr, 0, low);
-    mergesort(arr, high, arr.size() - 1);
+    // 7, 5, 3, 8, 10
+    // 0  1  2  3  4
 
+    // 0 1 2
+    // 3 4
+    int mid = a + (b - a) / 2;
 
+   // std::cout << mid << std::endl;
+    // 0 1 2
+    mergesort(arr, a, mid);         // Left Half
 
+    // 3 4
+    mergesort(arr, mid + 1, b);     // Right Half
+
+    if (DEBUG)
+    {
+        std::cout << "Mid point (index) is: " << mid << std::endl;
+        std::cout << "Left Array has " << (mid - a + 1) << " elements " << std::endl;
+        print(arr, a, mid - a + 1);
+        std::cout << "Right Array has " << (b - mid) << " elemnts " << std::endl;
+        print(arr, mid + 1, b - mid);
+    }
+
+}
+
+void ivan::mysorts::print(std::vector<int>& arr, int start, int size)
+{
+    try
+    {
+        for (int i = 0; i < size; i++ )
+        {
+            std::cout << arr.at(start + i) << " ";
+        }
+        std::cout << std::endl;
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << e.what() << std::endl;
+    }
 }

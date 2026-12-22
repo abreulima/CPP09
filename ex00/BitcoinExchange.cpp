@@ -66,13 +66,42 @@ bool BitcoinExchange::isValidDate(const std::string& date)
 
     // AAAA-MM-DD
     // 0123 56 89
-    /*
+
     int year = std::atoi(date.substr(0, 4).c_str());
     int month = std::atoi(date.substr(5, 2).c_str());
     int day = std::atoi(date.substr(8, 2).c_str());
 
-    std::cout << year << " " << month << " " << day << std::endl;
-    */
+    if (month < 1 || month > 12)
+        return false;
+
+    if (day < 1 || day > 31)
+        return false;
+
+    // I don't when it will be used, but I hope at least before 9999
+    if (year < 2009 || year > 9999)
+        return false;
+
+    // should I take care of leap years?
+    // why not? typing is free
+
+    // feb.
+    if (month == 2)
+    {
+        bool isLeap = ((year % 400 == 0 ) || ( (year % 4 == 0 && year % 100 != 0)));
+
+        if ((isLeap && day > 29))
+            return false;
+
+        if ((!isLeap && day > 28))
+            return false;
+    }
+
+    // Months with only 30 days
+    if (month == 4 || month == 6 || month == 9 || month == 11)
+    {
+        if (day > 30)
+            return false;
+    }
 
     return true;
 }
